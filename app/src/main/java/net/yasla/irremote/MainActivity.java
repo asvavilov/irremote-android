@@ -18,7 +18,7 @@ import java.util.Arrays;
 
 public class MainActivity extends AppCompatActivity {
     private ConsumerIrManager cirManager;
-    private final int IR_FREQUENCY = 56000; // 38000 или 56000
+    private final int IR_FREQUENCY = 56000; // 38000 или 56000, работает с обеими
     private Button btnStartGame;
 
     @Override
