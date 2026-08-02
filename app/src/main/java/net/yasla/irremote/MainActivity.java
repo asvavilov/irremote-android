@@ -18,8 +18,6 @@ import java.util.Arrays;
 
 public class MainActivity extends AppCompatActivity {
     private ConsumerIrManager cirManager;
-    private final int IR_FREQUENCY = 56000; // 38000 или 56000, работает с обеими
-    private Button btnStartGame;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,7 +31,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         // Инициализация кнопки
-        btnStartGame = findViewById(R.id.btnStartGame);
+        Button btnStartGame = findViewById(R.id.btnStartGame);
 
         // Получение сервиса ИК-порта
         cirManager = (ConsumerIrManager) getSystemService(Context.CONSUMER_IR_SERVICE);
@@ -57,6 +55,8 @@ public class MainActivity extends AppCompatActivity {
     private void sendCommand(int[] pattern) {
         if (cirManager.hasIrEmitter()) {
             try {
+                // 38000 или 56000, работает с обеими
+                int IR_FREQUENCY = 56000;
                 cirManager.transmit(IR_FREQUENCY, pattern);
                 Toast.makeText(this, "Команда отправлена", Toast.LENGTH_SHORT).show();
                 Log.d("IR_DEBUG", "Sent command: " + Arrays.toString(pattern));
