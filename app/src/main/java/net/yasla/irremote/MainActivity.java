@@ -85,8 +85,7 @@ public class MainActivity extends AppCompatActivity {
                 1200, 600,
                 1200, 600,
 
-                // Байт 2 (0x02 - старт игры, b00000010)
-                600, 600,
+                // Байт 2 (0x05 - новая игра, b00000101)
                 600, 600,
                 600, 600,
                 600, 600,
@@ -94,6 +93,7 @@ public class MainActivity extends AppCompatActivity {
                 600, 600,
                 1200, 600,
                 600, 600,
+                1200, 600,
 
                 // Байт 3 (0xE8 - конец пакета, b11101000)
                 1200, 600,
